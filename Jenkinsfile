@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "registry"
+        DOCKER_CMD = '"C:\\Users\\Dell\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"'
     }
 
     stages {
@@ -16,20 +17,19 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 bat '"C:\\Program Files\\Python314\\python.exe" app.py'
-
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat "${DOCKER_CMD} build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+                bat "${DOCKER_CMD} push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                bat "${DOCKER_CMD} push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
